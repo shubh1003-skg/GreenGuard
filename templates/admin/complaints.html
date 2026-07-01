@@ -1,0 +1,88 @@
+{% extends "admin/admin_base.html" %}
+{% set active_page = 'admin_complaints' %}
+
+{% block title %}Manage Complaints — GreenGuard Admin{% endblock %}
+
+{% block content %}
+<div class="dash-topbar">
+  <div>
+    <h1 class="dash-page-title">Manage Complaints</h1>
+    <p class="dash-page-subtitle">{{ total }} complaint{{ 's' if total != 1 }} found</p>
+  </div>
+</div>
+
+<div class="glass panel">
+  <form method="GET" action="{{ url_for('admin.complaints') }}" class="filter-bar">
+    <input type="text" name="search" class="form-control" placeholder="Search by title..." value="{{ filters.search }}">
+
+    <select name="status" class="form-control">
+      <option value="">All Statuses</option>
+      {% for s in complaint_statuses %}
+        <option value="{{ s }}" {{ 'selected' if filters.status == s }}>{{ s }}</option>
+      {% endfor %}
+    </select>
+
+    <select name="category" class="form-control">
+      <option value="">All Categories</option>
+      {% for c in complaint_categories %}
+        <option value="{{ c }}" {{ 'selected' if filters.category == c }}>{{ c }}</option>
+      {% endfor %}
+    </select>
+
+    <select name="priority" class="form-control">
+      <option value="">All Priorities</option>
+      {% for p in priority_levels %}
+        <option value="{{ p }}" {{ 'selected' if filters.priority == p }}>{{ p }}</option>
+      {% endfor %}
+    </select>
+
+    <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+    <a href="{{ url_for('admin.complaints') }}" class="btn btn-secondary btn-sm">Clear</a>
+  </form>
+
+  {% if complaints %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr><th>Image</th><th>Title</th><th>Category</th><th>Priority</th><th>Status</th><th>Reported</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        {% for c in complaints %}
+        <tr>
+          <td>
+            {% if c.image_url %}<img src="{{ c.image_url }}" class="table-thumb" alt="">{% else %}<div class="table-thumb flex-center">🖼️</div>{% endif %}
+          </td>
+          <td>{{ c.title }}</td>
+          <td>{{ c.category }}</td>
+          <td><span class="badge badge-{{ c.priority|lower }}">{{ c.priority }}</span></td>
+          <td><span class="badge badge-{{ c.status|lower|replace(' ', '-') }}">{{ c.status }}</span></td>
+          <td>{{ c.created_at.strftime('%b %d, %Y') }}</td>
+          <td>
+            <a href="{{ url_for('admin.complaint_detail', complaint_id=c._id) }}" class="btn btn-secondary btn-sm">Manage</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if total_pages > 1 %}
+  <div class="pagination">
+    {% for p in range(1, total_pages + 1) %}
+      {% if p == page %}
+        <span class="current">{{ p }}</span>
+      {% else %}
+        <a href="{{ url_for('admin.complaints', page=p, search=filters.search, status=filters.status, category=filters.category, priority=filters.priority) }}">{{ p }}</a>
+      {% endif %}
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% else %}
+  <div class="empty-state">
+    <div class="icon">🔍</div>
+    <p>No complaints match your filters.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

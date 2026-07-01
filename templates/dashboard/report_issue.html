@@ -1,0 +1,149 @@
+{% extends "dashboard/dash_base.html" %}
+{% set active_page = 'report' %}
+
+{% block title %}Report Issue — GreenGuard{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/report.css') }}">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+{% endblock %}
+
+{% block content %}
+<div class="dash-topbar">
+  <div>
+    <h1 class="dash-page-title">Report an Issue</h1>
+    <p class="dash-page-subtitle">Help us protect the environment by reporting what you've observed.</p>
+  </div>
+</div>
+
+<form method="POST" action="{{ url_for('dashboard.report_issue') }}" enctype="multipart/form-data" id="reportForm" novalidate>
+  <div class="report-layout">
+
+    <!-- LEFT: Form fields -->
+    <div>
+      <div class="glass panel">
+        <h3 class="panel-title mb-md">Complaint Details</h3>
+
+        <div class="form-group">
+          <label class="form-label" for="title">Complaint Title</label>
+          <input type="text" id="title" name="title" class="form-control" placeholder="e.g. Garbage dumped near park entrance"
+                 minlength="5" maxlength="120" required value="{{ form_data.title if form_data else '' }}">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="category">Category</label>
+          <select id="category" name="category" class="form-control" required>
+            <option value="" disabled selected>Select a category</option>
+            {% for cat in categories %}
+              <option value="{{ cat }}" {{ 'selected' if form_data and form_data.category == cat }}>{{ cat }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="description">Description</label>
+          <textarea id="description" name="description" class="form-control" placeholder="Describe what you observed in detail..."
+                    minlength="10" maxlength="2000" required>{{ form_data.description if form_data else '' }}</textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="priority">Priority Level</label>
+          <select id="priority" name="priority" class="form-control">
+            {% for p in priority_levels %}
+              <option value="{{ p }}" {{ 'selected' if p == 'Medium' }}>{{ p }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Upload Image</label>
+          <div class="upload-zone" id="uploadZone">
+            <div class="upload-icon">📷</div>
+            <div class="upload-text">Click or drag an image here</div>
+            <div class="upload-hint">PNG, JPG, or WEBP — max 8MB</div>
+            <input type="file" id="imageInput" name="image" accept="image/png,image/jpeg,image/webp">
+          </div>
+          <div class="upload-preview" id="uploadPreview">
+            <img id="previewImg" src="" alt="Preview">
+            <button type="button" class="remove-image" id="removeImage">✕</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass panel">
+        <h3 class="panel-title mb-md">Pin Location</h3>
+        <div class="map-controls">
+          <button type="button" class="btn btn-secondary btn-sm" id="useCurrentLocation">📍 Use My Current Location</button>
+        </div>
+        <div id="map"></div>
+        <div class="coords-display" id="coordsDisplay">No location selected yet — click on the map to drop a pin.</div>
+        <input type="hidden" id="lat" name="lat" required>
+        <input type="hidden" id="lng" name="lng" required>
+        <input type="hidden" id="address" name="address">
+      </div>
+    </div>
+
+    <!-- RIGHT: AI analysis + submit -->
+    <div>
+      <div class="glass panel ai-card">
+        <div class="ai-card-header">
+          <div class="ai-icon">🤖</div>
+          <div>
+            <h3 class="panel-title">AI Analysis</h3>
+            <p style="font-size:0.78rem;color:var(--text-muted);">Powered by Gemini</p>
+          </div>
+        </div>
+
+        <div id="aiIdle">
+          <p style="font-size:0.85rem;color:var(--text-secondary);">
+            Upload an image above and we'll automatically detect the category, draft a description, and suggest a priority level.
+          </p>
+        </div>
+
+        <div id="aiLoading" style="display:none;">
+          <div class="ai-loading"><div class="ai-spinner"></div> Analyzing image with AI...</div>
+        </div>
+
+        <div id="aiResults" style="display:none;">
+          <div class="ai-result-row">
+            <span class="label">Detected Category</span>
+            <span class="value" id="aiCategory">—</span>
+          </div>
+          <div class="ai-result-row">
+            <span class="label">Suggested Priority</span>
+            <span class="value" id="aiPriority">—</span>
+          </div>
+          <div class="ai-result-row">
+            <span class="label">Draft Description</span>
+            <span class="value" id="aiDescription">—</span>
+          </div>
+          <p class="ai-note" id="aiNote"></p>
+          <button type="button" class="btn btn-outline-blue btn-sm btn-block mt-sm" id="applyAiSuggestions">
+            Apply Suggestions to Form
+          </button>
+        </div>
+
+        <!-- Hidden fields to carry AI results into the saved complaint -->
+        <input type="hidden" name="ai_detected_category" id="ai_detected_category">
+        <input type="hidden" name="ai_generated_description" id="ai_generated_description">
+        <input type="hidden" name="ai_suggested_priority" id="ai_suggested_priority">
+        <input type="hidden" name="ai_confidence_note" id="ai_confidence_note">
+      </div>
+
+      <div class="glass panel">
+        <button type="submit" class="btn btn-primary btn-block">Submit Complaint</button>
+        <p style="font-size:0.78rem;color:var(--text-muted);text-align:center;margin-top:0.75rem;">
+          By submitting, you confirm this report is accurate to the best of your knowledge.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</form>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="{{ url_for('static', filename='js/maps.js') }}"></script>
+<script src="{{ url_for('static', filename='js/report.js') }}"></script>
+{% endblock %}

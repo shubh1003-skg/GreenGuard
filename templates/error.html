@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Error {{ code }} — GreenGuard</title>
+  <link rel="icon" href="{{ url_for('static', filename='images/logo.jpeg') }}" type="image/jpeg">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+  <style>
+    body { display:flex; align-items:center; justify-content:center; min-height:100vh; text-align:center; padding:2rem; }
+    .error-code { font-family: var(--font-display); font-size: 6rem; font-weight: 800; background: linear-gradient(135deg, var(--color-primary-green), var(--color-nature-blue)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+  </style>
+</head>
+<body>
+  <div>
+    <img src="{{ url_for('static', filename='images/logo.jpeg') }}" alt="GreenGuard" style="width:56px;height:56px;border-radius:14px;margin:0 auto 1.5rem;object-fit:cover;">
+    <div class="error-code">{{ code }}</div>
+    <h1 style="margin: 0.5rem 0 1rem;">{{ 'Access Denied' if code == 403 else ('Page Not Found' if code == 404 else 'Something Went Wrong') }}</h1>
+    <p style="color:var(--text-secondary);max-width:420px;margin:0 auto 2rem;">{{ message }}</p>
+    <a href="/" class="btn btn-primary">Back to Home</a>
+  </div>
+</body>
+</html>

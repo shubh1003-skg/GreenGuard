@@ -1,0 +1,68 @@
+{% extends "dashboard/dash_base.html" %}
+{% set active_page = 'profile' %}
+
+{% block title %}Profile — GreenGuard{% endblock %}
+
+{% block content %}
+<div class="dash-topbar">
+  <div>
+    <h1 class="dash-page-title">Your Profile</h1>
+    <p class="dash-page-subtitle">Manage your personal information.</p>
+  </div>
+</div>
+
+<div class="glass panel">
+  <div class="profile-header">
+    <div class="profile-avatar-lg">
+      {% if user_doc.profile_image_url %}
+        <img src="{{ user_doc.profile_image_url }}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">
+      {% else %}
+        {{ user_doc.username[0]|upper }}
+      {% endif %}
+    </div>
+    <div>
+      <h3>{{ user_doc.username }}</h3>
+      <p style="color:var(--text-secondary);font-size:0.9rem;">{{ user_doc.email }}</p>
+      <p style="color:var(--text-muted);font-size:0.8rem;">Member since {{ user_doc.created_at.strftime('%B %Y') }}</p>
+    </div>
+  </div>
+
+  <form method="POST" action="{{ url_for('dashboard.profile') }}" enctype="multipart/form-data">
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="username">Username</label>
+        <input type="text" id="username" name="username" class="form-control" value="{{ user_doc.username }}">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="phone">Phone Number</label>
+        <input type="text" id="phone" name="phone" class="form-control" value="{{ user_doc.phone or '' }}" placeholder="+91 98765 43210">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="profile_image">Update Profile Picture</label>
+      <input type="file" id="profile_image" name="profile_image" class="form-control" accept="image/png,image/jpeg,image/webp">
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+  </form>
+</div>
+
+<div class="glass panel">
+  <h3 class="panel-title mb-md">Your Impact</h3>
+  <div class="stat-cards-grid" style="margin-bottom:0;">
+    <div class="glass stat-card tone-blue">
+      <div class="value">{{ user_doc.stats.total_complaints }}</div>
+      <div class="label">Total Complaints</div>
+    </div>
+    <div class="glass stat-card tone-green">
+      <div class="value">{{ user_doc.stats.resolved_complaints }}</div>
+      <div class="label">Resolved</div>
+    </div>
+    <div class="glass stat-card tone-purple">
+      <div class="value">{{ user_doc.stats.impact_score }}</div>
+      <div class="label">Impact Score</div>
+    </div>
+  </div>
+</div>
+{% endblock %}

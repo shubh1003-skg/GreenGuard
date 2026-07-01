@@ -1,0 +1,44 @@
+{% extends "dashboard/dash_base.html" %}
+{% set active_page = 'maps' %}
+
+{% block title %}Maps — GreenGuard{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/report.css') }}">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+{% endblock %}
+
+{% block content %}
+<div class="dash-topbar">
+  <div>
+    <h1 class="dash-page-title">Your Complaint Map</h1>
+    <p class="dash-page-subtitle">All the locations you've reported, visualized.</p>
+  </div>
+</div>
+
+<div class="glass panel">
+  <div id="mapFullView"></div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="{{ url_for('static', filename='js/maps.js') }}"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const points = [
+      {% for c in complaints %}
+      {
+        lat: {{ c.location.lat }},
+        lng: {{ c.location.lng }},
+        title: {{ c.title|tojson }},
+        category: {{ c.category|tojson }},
+        status: {{ c.status|tojson }},
+        priority: {{ c.priority|tojson }}
+      },
+      {% endfor %}
+    ];
+    initDisplayMap('mapFullView', points);
+  });
+</script>
+{% endblock %}

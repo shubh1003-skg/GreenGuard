@@ -1,0 +1,57 @@
+{% extends "dashboard/dash_base.html" %}
+{% set active_page = 'complaints' %}
+
+{% block title %}My Complaints — GreenGuard{% endblock %}
+
+{% block content %}
+<div class="dash-topbar">
+  <div>
+    <h1 class="dash-page-title">My Complaints</h1>
+    <p class="dash-page-subtitle">Every issue you've reported, in one place.</p>
+  </div>
+  <a href="{{ url_for('dashboard.report_issue') }}" class="btn btn-primary">+ Report Issue</a>
+</div>
+
+<div class="glass panel">
+  {% if complaints %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th>Title</th>
+          <th>Category</th>
+          <th>Priority</th>
+          <th>Status</th>
+          <th>Reported On</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in complaints %}
+        <tr onclick="window.location='{{ url_for('dashboard.complaint_detail', complaint_id=c._id) }}'" style="cursor:pointer;">
+          <td>
+            {% if c.image_url %}
+              <img src="{{ c.image_url }}" class="table-thumb" alt="">
+            {% else %}
+              <div class="table-thumb flex-center">🖼️</div>
+            {% endif %}
+          </td>
+          <td>{{ c.title }}</td>
+          <td>{{ c.category }}</td>
+          <td><span class="badge badge-{{ c.priority|lower }}">{{ c.priority }}</span></td>
+          <td><span class="badge badge-{{ c.status|lower|replace(' ', '-') }}">{{ c.status }}</span></td>
+          <td>{{ c.created_at.strftime('%b %d, %Y') }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <div class="icon">🌱</div>
+    <p>You haven't reported any issues yet.</p>
+    <a href="{{ url_for('dashboard.report_issue') }}" class="btn btn-primary mt-md">Report Your First Issue</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

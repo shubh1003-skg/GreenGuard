@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}About Project — GreenGuard{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/about.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <img src="{{ url_for('static', filename='images/logo.jpeg') }}" alt="GreenGuard logo" style="width:64px;height:64px;border-radius:16px;margin:0 auto 1.25rem;object-fit:cover;">
+    <h1>About GreenGuard</h1>
+    <p>An AI-powered environmental complaint management platform built to turn citizen observation into real environmental action.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <div class="content-block glass panel reveal">
+      <h2>🌍 Project Description</h2>
+      <p>
+        GreenGuard is an AI-powered environmental complaint management platform designed to help citizens
+        report issues such as illegal tree cutting, pollution, garbage dumping, water leakage, road damage,
+        wildlife threats, and injured animals. It connects everyday observations to authorities and NGOs who
+        can act on them, closing the loop between noticing a problem and seeing it resolved.
+      </p>
+    </div>
+
+    <div class="content-block glass panel reveal">
+      <h2>🎯 Mission</h2>
+      <p>Empower citizens through technology — giving every person the tools to report, track, and help resolve environmental issues in their community.</p>
+    </div>
+
+    <div class="content-block glass panel reveal">
+      <h2>🔭 Vision</h2>
+      <p>Create cleaner and greener communities by connecting citizens, NGOs, and responsible authorities through a single, transparent technology platform.</p>
+    </div>
+
+    <div class="content-block glass panel reveal">
+      <h2>✨ Core Features</h2>
+      <p>AI-powered image analysis, interactive map-based location pinning, real-time complaint status tracking, role-based dashboards for citizens and administrators, and city-wide analytics including category breakdowns and resolution heatmaps.</p>
+    </div>
+
+    <div class="content-block glass panel reveal">
+      <h2>🛠️ Technology Stack</h2>
+      <p>Built on a modern, scalable stack chosen for reliability and speed of iteration.</p>
+      <div class="tech-stack-grid">
+        <div class="glass tech-pill">Flask</div>
+        <div class="glass tech-pill">MongoDB Atlas</div>
+        <div class="glass tech-pill">Cloudinary</div>
+        <div class="glass tech-pill">Gemini AI</div>
+        <div class="glass tech-pill">Leaflet Maps</div>
+        <div class="glass tech-pill">HTML / CSS / JS</div>
+        <div class="glass tech-pill">Flask-Login</div>
+        <div class="glass tech-pill">Render</div>
+      </div>
+    </div>
+
+    <div class="content-block glass panel reveal">
+      <h2>🚀 Future Roadmap</h2>
+      <div class="roadmap-list">
+        <div class="glass roadmap-item"><span class="check">✓</span> SMS/Email notifications for status updates</div>
+        <div class="glass roadmap-item"><span class="check">✓</span> NGO and municipal authority partner accounts</div>
+        <div class="glass roadmap-item"><span class="check">✓</span> Mobile app (iOS / Android)</div>
+        <div class="glass roadmap-item"><span class="check">✓</span> Gamified leaderboard for top community contributors</div>
+        <div class="glass roadmap-item"><span class="check">✓</span> Multi-language support</div>
+      </div>
+    </div>
+
+    <div class="content-block glass panel reveal">
+      <h2>🤝 Social Impact</h2>
+      <p>Every resolved complaint represents a small but real environmental win — a cleared illegal dump site, a rescued animal, a reported polluter held accountable. GreenGuard's goal is to make that kind of impact accessible to anyone with a smartphone.</p>
+    </div>
+
+  </div>
+</section>
+{% endblock %}

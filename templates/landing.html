@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+
+{% block title %}GreenGuard — AI-Powered Environmental Complaint Management{% endblock %}
+{% block body_class %}page-landing{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="hero-forest-layer">
+    <div class="hero-tree-silhouette layer-2"></div>
+    <div class="hero-tree-silhouette layer-1"></div>
+
+    <svg class="hero-wildlife deer" viewBox="0 0 130 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g fill="#1E293B">
+        <path d="M55 20 L48 5 L52 18 L58 8 L56 20 Z"/>
+        <path d="M75 20 L82 5 L78 18 L72 8 L74 20 Z"/>
+        <ellipse cx="65" cy="38" rx="14" ry="16"/>
+        <path d="M50 50 Q40 70 45 100 L55 125 L60 125 L58 90 L65 70 L72 90 L70 125 L75 125 L85 100 Q90 70 80 50 Q65 60 50 50 Z"/>
+      </g>
+    </svg>
+
+    <svg class="hero-wildlife bird-1" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M2 14 Q7 8 12 14 Q17 8 22 14" stroke="#334155" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    </svg>
+    <svg class="hero-wildlife bird-2" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M2 14 Q7 8 12 14 Q17 8 22 14" stroke="#334155" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <img src="{{ url_for('static', filename='images/logo.jpeg') }}" alt="GreenGuard logo" class="hero-logo">
+    <div class="hero-badge">🌿 AI-Powered Environmental Reporting</div>
+    <h1 class="hero-title">GreenGuard</h1>
+    <p class="hero-subtitle">AI-Powered Environmental Complaint Management Platform</p>
+    <p class="hero-description">
+      Protect nature and improve your community by reporting environmental issues
+      using technology and artificial intelligence.
+    </p>
+
+    <div class="hero-actions">
+      {% if current_user.is_authenticated %}
+        <a href="{{ url_for('dashboard.report_issue') }}" class="btn btn-primary">Report Issue</a>
+      {% else %}
+        <a href="{{ url_for('auth.register') }}" class="btn btn-primary">Report Issue</a>
+      {% endif %}
+      <a href="#features" class="btn btn-secondary">Learn More</a>
+      <a href="{{ url_for('main.about_developer') }}" class="btn btn-outline-blue">About Developer</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll-cue" aria-hidden="true"></div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="eyebrow">Platform Capabilities</div>
+      <h2 class="section-title">Built for real environmental action</h2>
+      <p class="section-subtitle">Every feature is designed to turn a citizen's observation into a resolved issue.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="glass feature-card reveal">
+        <div class="feature-icon">🤖</div>
+        <h3>AI Detection</h3>
+        <p>Gemini-powered image analysis detects the issue category and drafts a description for you automatically.</p>
+      </div>
+      <div class="glass feature-card reveal">
+        <div class="feature-icon">📍</div>
+        <h3>Map Integration</h3>
+        <p>Pin the exact location of an issue using interactive Leaflet maps with live geolocation.</p>
+      </div>
+      <div class="glass feature-card reveal">
+        <div class="feature-icon">📊</div>
+        <h3>Complaint Tracking</h3>
+        <p>Follow your report through every stage — from submission to resolution — with a clear status timeline.</p>
+      </div>
+      <div class="glass feature-card reveal">
+        <div class="feature-icon">⚡</div>
+        <h3>Real-Time Status Updates</h3>
+        <p>Get notified the moment an authority reviews, progresses, or resolves your complaint.</p>
+      </div>
+      <div class="glass feature-card reveal">
+        <div class="feature-icon">🌍</div>
+        <h3>Environmental Analytics</h3>
+        <p>City-wide dashboards reveal complaint trends, hotspots, and resolution rates over time.</p>
+      </div>
+      <div class="glass feature-card reveal">
+        <div class="feature-icon">🤝</div>
+        <h3>Community Participation</h3>
+        <p>Every report contributes to a shared map of environmental health — built by citizens, for citizens.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="section stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="reveal">
+        <div class="counter-value" data-counter="{{ stats.complaints_reported }}">0</div>
+        <div class="stat-label">Complaints Reported</div>
+      </div>
+      <div class="reveal">
+        <div class="counter-value" data-counter="{{ stats.trees_saved }}">0</div>
+        <div class="stat-label">Trees Saved</div>
+      </div>
+      <div class="reveal">
+        <div class="counter-value" data-counter="{{ stats.issues_resolved }}">0</div>
+        <div class="stat-label">Issues Resolved</div>
+      </div>
+      <div class="reveal">
+        <div class="counter-value" data-counter="{{ stats.active_users }}">0</div>
+        <div class="stat-label">Active Users</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="eyebrow">The Process</div>
+      <h2 class="section-title">How GreenGuard works</h2>
+      <p class="section-subtitle">From spotting an issue to seeing it resolved — five simple steps.</p>
+    </div>
+
+    <div class="steps-track">
+      <div class="glass step-card reveal">
+        <div class="step-number">1</div>
+        <h4>Create Account</h4>
+        <p>Sign up in seconds with your email.</p>
+      </div>
+      <div class="glass step-card reveal">
+        <div class="step-number">2</div>
+        <h4>Report Issue</h4>
+        <p>Describe what you've observed.</p>
+      </div>
+      <div class="glass step-card reveal">
+        <div class="step-number">3</div>
+        <h4>Upload Image</h4>
+        <p>Attach a photo as evidence.</p>
+      </div>
+      <div class="glass step-card reveal">
+        <div class="step-number">4</div>
+        <h4>AI Analysis</h4>
+        <p>Gemini detects category & priority.</p>
+      </div>
+      <div class="glass step-card reveal">
+        <div class="step-number">5</div>
+        <h4>Track Progress</h4>
+        <p>Follow your report to resolution.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="section">
+  <div class="container">
+    <div class="cta-banner reveal">
+      <h2>Ready to protect your community?</h2>
+      <p>Join citizens already reporting environmental issues with GreenGuard.</p>
+      {% if current_user.is_authenticated %}
+        <a href="{{ url_for('dashboard.index') }}" class="btn btn-primary">Go to Dashboard</a>
+      {% else %}
+        <a href="{{ url_for('auth.register') }}" class="btn btn-primary">Get Started Free</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const counters = document.querySelectorAll('[data-counter]');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.getAttribute('data-counter'), 10) || 0;
+          window.GreenGuard.animateCounter(el, target);
+          observer.unobserve(el);
+        }
+      });
+    }, { threshold: 0.4 });
+    counters.forEach((c) => observer.observe(c));
+  });
+</script>
+{% endblock %}

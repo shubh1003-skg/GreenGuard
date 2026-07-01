@@ -1,0 +1,52 @@
+{% extends "admin/admin_base.html" %}
+{% set active_page = 'admin_analytics' %}
+
+{% block title %}Analytics — GreenGuard Admin{% endblock %}
+
+{% block content %}
+<div class="dash-topbar">
+  <div>
+    <h1 class="dash-page-title">Platform Analytics</h1>
+    <p class="dash-page-subtitle">Complaint trends, category analysis, and resolution performance.</p>
+  </div>
+</div>
+
+<div class="glass panel">
+  <div class="flex-center" style="flex-direction:column;">
+    <div class="counter-value">{{ resolution_rate }}%</div>
+    <p style="color:var(--text-secondary);font-size:0.88rem;">Overall Resolution Rate</p>
+  </div>
+</div>
+
+<div class="charts-grid">
+  <div class="glass panel">
+    <h3 class="panel-title mb-md">Category Analysis</h3>
+    <canvas id="categoryPieChart" height="220"></canvas>
+  </div>
+  <div class="glass panel">
+    <h3 class="panel-title mb-md">Status Breakdown</h3>
+    <canvas id="statusBarChart" height="220"></canvas>
+  </div>
+</div>
+
+<div class="glass panel">
+  <h3 class="panel-title mb-md">Complaint Trends (Last 30 Entries)</h3>
+  <canvas id="trendLineChart" height="100"></canvas>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/admin-charts.js') }}"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const categoryData = {{ category_data|tojson }};
+    const statusData = {{ status_data|tojson }};
+    const trendData = {{ trend_data|tojson }};
+
+    renderCategoryPieChart('categoryPieChart', categoryData);
+    renderStatusBarChart('statusBarChart', statusData);
+    renderTrendLineChart('trendLineChart', trendData);
+  });
+</script>
+{% endblock %}

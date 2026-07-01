@@ -1,0 +1,31 @@
+<footer class="site-footer">
+  <div class="tree-line" style="position: relative; height: 60px; opacity: 0.5;"></div>
+  <div class="container footer-inner">
+    <div class="footer-col footer-brand">
+      <a href="{{ url_for('main.landing') }}" class="navbar-brand">
+        <img src="{{ url_for('static', filename='images/logo.jpeg') }}" alt="GreenGuard logo" class="navbar-logo">
+        <span class="navbar-brand-text">GreenGuard</span>
+      </a>
+      <p class="footer-tagline">Protecting Nature, Empowering People.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="{{ url_for('main.about_project') }}">About Project</a>
+      <a href="{{ url_for('main.about_developer') }}">About Developer</a>
+      <a href="{{ url_for('main.contact') }}">Contact</a>
+      <a href="{{ url_for('auth.login') }}">Login</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <a href="https://www.instagram.com/shubham_gaur__.__?igsh=b2pwYmdnaGk4c245" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.linkedin.com/in/shubham-gaur-4081b432a?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2026 GreenGuard. All Rights Reserved.</p>
+    <p>Built and Developed by <strong>Shubham Kumar Gaur</strong></p>
+  </div>
+</footer>

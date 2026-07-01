@@ -1,0 +1,35 @@
+{% extends "admin/admin_base.html" %}
+{% set active_page = 'admin_heatmap' %}
+
+{% block title %}Complaint Heatmap — GreenGuard Admin{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/report.css') }}">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js" crossorigin="">
+{% endblock %}
+
+{% block content %}
+<div class="dash-topbar">
+  <div>
+    <h1 class="dash-page-title">Complaint Heatmap</h1>
+    <p class="dash-page-subtitle">Visualize where environmental issues are concentrated across the city.</p>
+  </div>
+</div>
+
+<div class="glass panel">
+  <div id="mapFullView" style="height: 560px;"></div>
+  <div class="heatmap-legend">
+    <span><span class="dot" style="background:#22C55E;"></span>Low Priority</span>
+    <span><span class="dot" style="background:#F59E0B;"></span>Medium Priority</span>
+    <span><span class="dot" style="background:#EF4444;"></span>High Priority</span>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+<script src="{{ url_for('static', filename='js/maps.js') }}"></script>
+<script src="{{ url_for('static', filename='js/admin-heatmap.js') }}"></script>
+{% endblock %}

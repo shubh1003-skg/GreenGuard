@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Login — GreenGuard{% endblock %}
+{% block body_class %}page-auth{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+{% endblock %}
+
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+  <div class="auth-bg-trees"></div>
+
+  <div class="auth-card glass-strong">
+    <a href="{{ url_for('main.landing') }}" class="auth-logo-row">
+      <img src="{{ url_for('static', filename='images/logo.jpeg') }}" alt="GreenGuard logo">
+      <span>GreenGuard</span>
+    </a>
+
+    <div class="admin-badge">🛡️ Admin Access</div>
+
+    <h1 class="auth-title">Admin Login</h1>
+    <p class="auth-subtitle">Restricted area — authorized personnel only.</p>
+
+    <form method="POST" action="{{ url_for('auth.admin_login') }}" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="email">Admin Email</label>
+        <div class="auth-input-wrap">
+          <input type="email" id="email" name="email" class="form-control" placeholder="admin@greenguard.com" required>
+          <span class="auth-input-icon">✉️</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <div class="auth-input-wrap">
+          <input type="password" id="password" name="password" class="form-control" placeholder="••••••••" required>
+          <span class="auth-input-icon">🔒</span>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Login as Admin</button>
+    </form>
+
+    <p class="auth-footer-text">
+      Not an admin? <a href="{{ url_for('auth.login') }}" class="auth-link">Go to user login</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

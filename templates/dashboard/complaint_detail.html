@@ -1,0 +1,104 @@
+{% extends "dashboard/dash_base.html" %}
+{% set active_page = 'complaints' %}
+
+{% block title %}{{ complaint.title }} — GreenGuard{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/report.css') }}">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+{% endblock %}
+
+{% block content %}
+<div class="dash-topbar">
+  <div>
+    <a href="{{ url_for('dashboard.my_complaints') }}" style="color:var(--text-secondary);font-size:0.85rem;">← Back to My Complaints</a>
+    <h1 class="dash-page-title mt-sm">{{ complaint.title }}</h1>
+    <p class="dash-page-subtitle">
+      Reported on {{ complaint.created_at.strftime('%B %d, %Y at %I:%M %p') }}
+    </p>
+  </div>
+  <div class="flex gap-sm">
+    <span class="badge badge-{{ complaint.priority|lower }}">{{ complaint.priority }} Priority</span>
+    <span class="badge badge-{{ complaint.status|lower|replace(' ', '-') }}">{{ complaint.status }}</span>
+  </div>
+</div>
+
+<div class="report-layout">
+  <div>
+    {% if complaint.image_url %}
+    <div class="glass panel">
+      <img src="{{ complaint.image_url }}" alt="Complaint image" style="width:100%;border-radius:12px;max-height:420px;object-fit:cover;">
+    </div>
+    {% endif %}
+
+    <div class="glass panel">
+      <h3 class="panel-title mb-md">Description</h3>
+      <p style="color:var(--text-secondary);font-size:0.92rem;">{{ complaint.description }}</p>
+      <div class="mt-md" style="font-size:0.85rem;color:var(--text-muted);">
+        Category: <strong style="color:var(--text-primary);">{{ complaint.category }}</strong>
+      </div>
+    </div>
+
+    {% if complaint.ai_analysis and complaint.ai_analysis.detected_category %}
+    <div class="glass panel ai-card">
+      <div class="ai-card-header">
+        <div class="ai-icon">🤖</div>
+        <h3 class="panel-title">AI Analysis at Submission</h3>
+      </div>
+      <div class="ai-result-row">
+        <span class="label">Detected Category</span>
+        <span class="value">{{ complaint.ai_analysis.detected_category }}</span>
+      </div>
+      <div class="ai-result-row">
+        <span class="label">Suggested Priority</span>
+        <span class="value">{{ complaint.ai_analysis.suggested_priority }}</span>
+      </div>
+      {% if complaint.ai_analysis.confidence_note %}
+      <p class="ai-note">{{ complaint.ai_analysis.confidence_note }}</p>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <div class="glass panel">
+      <h3 class="panel-title mb-md">Location</h3>
+      <div id="mapFullView"></div>
+      {% if complaint.location.address %}
+      <p style="margin-top:0.75rem;font-size:0.85rem;color:var(--text-secondary);">{{ complaint.location.address }}</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div>
+    <div class="glass panel">
+      <h3 class="panel-title mb-md">Status Timeline</h3>
+      <div class="timeline">
+        {% for entry in complaint.status_history|reverse %}
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="ts-status">{{ entry.status }}</div>
+          {% if entry.note %}<div class="ts-note">{{ entry.note }}</div>{% endif %}
+          <div class="ts-time">{{ entry.changed_at.strftime('%b %d, %Y · %I:%M %p') }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="{{ url_for('static', filename='js/maps.js') }}"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    initDisplayMap('mapFullView', [{
+      lat: {{ complaint.location.lat }},
+      lng: {{ complaint.location.lng }},
+      title: {{ complaint.title|tojson }},
+      category: {{ complaint.category|tojson }},
+      status: {{ complaint.status|tojson }},
+      priority: {{ complaint.priority|tojson }}
+    }]);
+  });
+</script>
+{% endblock %}

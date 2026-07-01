@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Dashboard — GreenGuard{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='images/logo.jpeg') }}" type="image/jpeg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+  {% include 'partials/_flash.html' %}
+
+  <div class="dash-shell">
+    <aside class="dash-sidebar" id="dashSidebar">
+      <a href="{{ url_for('main.landing') }}" class="dash-sidebar-brand">
+        <img src="{{ url_for('static', filename='images/logo.jpeg') }}" alt="GreenGuard logo">
+        <span>GreenGuard</span>
+      </a>
+
+      <nav class="dash-nav">
+        <a href="{{ url_for('dashboard.index') }}" class="dash-nav-link {{ 'active' if active_page == 'dashboard' }}">
+          <span class="icon">🏠</span> Dashboard
+        </a>
+        <a href="{{ url_for('dashboard.report_issue') }}" class="dash-nav-link {{ 'active' if active_page == 'report' }}">
+          <span class="icon">📝</span> Report Issue
+        </a>
+        <a href="{{ url_for('dashboard.my_complaints') }}" class="dash-nav-link {{ 'active' if active_page == 'complaints' }}">
+          <span class="icon">📋</span> My Complaints
+        </a>
+        <a href="{{ url_for('dashboard.analytics') }}" class="dash-nav-link {{ 'active' if active_page == 'analytics' }}">
+          <span class="icon">📊</span> Analytics
+        </a>
+        <a href="{{ url_for('dashboard.maps_view') }}" class="dash-nav-link {{ 'active' if active_page == 'maps' }}">
+          <span class="icon">🗺️</span> Maps
+        </a>
+
+        <div class="dash-nav-section-label">Account</div>
+        <a href="{{ url_for('dashboard.profile') }}" class="dash-nav-link {{ 'active' if active_page == 'profile' }}">
+          <span class="icon">👤</span> Profile
+        </a>
+        <a href="{{ url_for('dashboard.settings') }}" class="dash-nav-link {{ 'active' if active_page == 'settings' }}">
+          <span class="icon">⚙️</span> Settings
+        </a>
+      </nav>
+
+      <div class="dash-sidebar-footer">
+        <div class="dash-user-chip">
+          <div class="dash-user-avatar">
+            {% if current_user.profile_image_url %}
+              <img src="{{ current_user.profile_image_url }}" alt="" style="width:100%;height:100%;border-radius:50%;">
+            {% else %}
+              {{ current_user.username[0]|upper if current_user.username else 'U' }}
+            {% endif %}
+          </div>
+          <div>
+            <div class="name">{{ current_user.username }}</div>
+            <div class="role">Citizen</div>
+          </div>
+        </div>
+        <a href="{{ url_for('auth.logout') }}" class="btn btn-secondary btn-sm btn-block">
+          <span>🚪</span> Logout
+        </a>
+      </div>
+    </aside>
+
+    <main class="dash-main">
+      <button class="dash-sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">☰ Menu</button>
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script>
+    document.getElementById('sidebarToggle')?.addEventListener('click', () => {
+      document.getElementById('dashSidebar').classList.toggle('is-open');
+    });
+  </script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

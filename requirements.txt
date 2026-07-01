@@ -1,0 +1,11 @@
+Flask==3.0.3
+Flask-Login==0.6.3
+pymongo==4.8.0
+python-dotenv==1.0.1
+cloudinary==1.41.0
+google-generativeai==0.7.2
+Werkzeug==3.0.4
+gunicorn==22.0.0
+email-validator==2.2.0
+Pillow==10.4.0
+dnspython==2.6.1

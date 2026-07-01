@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Login — GreenGuard{% endblock %}
+{% block body_class %}page-auth{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+{% endblock %}
+
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+  <div class="auth-bg-trees"></div>
+
+  <div class="auth-card glass-strong">
+    <a href="{{ url_for('main.landing') }}" class="auth-logo-row">
+      <img src="{{ url_for('static', filename='images/logo.jpeg') }}" alt="GreenGuard logo">
+      <span>GreenGuard</span>
+    </a>
+
+    <h1 class="auth-title">Welcome back</h1>
+    <p class="auth-subtitle">Log in to track and report environmental issues.</p>
+
+    <form method="POST" action="{{ url_for('auth.login') }}" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="email">Email</label>
+        <div class="auth-input-wrap">
+          <input type="email" id="email" name="email" class="form-control" placeholder="you@example.com" required
+                 value="{{ form_data.email if form_data else '' }}">
+          <span class="auth-input-icon">✉️</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <div class="auth-input-wrap">
+          <input type="password" id="password" name="password" class="form-control" placeholder="••••••••" required>
+          <span class="auth-input-icon">🔒</span>
+        </div>
+      </div>
+
+      <div class="auth-divider-row">
+        <label class="form-check">
+          <input type="checkbox" name="remember_me">
+          Remember me
+        </label>
+        <a href="{{ url_for('auth.forgot_password') }}" class="auth-link">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Login</button>
+    </form>
+
+    <p class="auth-footer-text">
+      Don't have an account? <a href="{{ url_for('auth.register') }}" class="auth-link">Register</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

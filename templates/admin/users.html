@@ -1,0 +1,59 @@
+{% extends "admin/admin_base.html" %}
+{% set active_page = 'admin_users' %}
+
+{% block title %}Manage Users — GreenGuard Admin{% endblock %}
+
+{% block content %}
+<div class="dash-topbar">
+  <div>
+    <h1 class="dash-page-title">Manage Users</h1>
+    <p class="dash-page-subtitle">{{ users|length }} registered user{{ 's' if users|length != 1 }}</p>
+  </div>
+</div>
+
+<div class="glass panel">
+  <form method="GET" action="{{ url_for('admin.users') }}" class="filter-bar">
+    <input type="text" name="search" class="form-control" placeholder="Search by username or email..." value="{{ search }}">
+    <button type="submit" class="btn btn-primary btn-sm">Search</button>
+  </form>
+
+  {% if users %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr><th>Username</th><th>Email</th><th>Total Reports</th><th>Resolved</th><th>Impact Score</th><th>Status</th><th>Joined</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td>{{ u.username }}</td>
+          <td>{{ u.email }}</td>
+          <td>{{ u.stats.total_complaints if u.stats else 0 }}</td>
+          <td>{{ u.stats.resolved_complaints if u.stats else 0 }}</td>
+          <td>{{ u.stats.impact_score if u.stats else 0 }}</td>
+          <td>
+            <span class="user-row-status {{ 'active' if u.is_active else 'inactive' }}">
+              {{ 'Active' if u.is_active else 'Inactive' }}
+            </span>
+          </td>
+          <td>{{ u.created_at.strftime('%b %d, %Y') }}</td>
+          <td>
+            <form method="POST" action="{{ url_for('admin.toggle_user_active', user_id=u._id) }}">
+              <button type="submit" class="btn btn-secondary btn-sm">
+                {{ 'Deactivate' if u.is_active else 'Activate' }}
+              </button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <div class="icon">👥</div>
+    <p>No users found.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

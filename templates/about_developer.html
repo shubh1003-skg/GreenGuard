@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}About Developer — GreenGuard{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/about.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <h1>About the Developer</h1>
+    <p>The mind and motivation behind GreenGuard.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <div class="glass dev-hero reveal">
+      <div class="dev-avatar">SG</div>
+      <div>
+        <h2>Shubham Kumar Gaur</h2>
+        <p class="dev-role">Full Stack Developer · AI Enthusiast · Problem Solver</p>
+        <div class="dev-social-links">
+          <a href="https://www.instagram.com/shubham_gaur__.__?igsh=b2pwYmdnaGk4c245" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">📷 Instagram</a>
+          <a href="https://www.linkedin.com/in/shubham-gaur-4081b432a?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">💼 LinkedIn</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-block glass panel reveal">
+      <h2>👋 About Me</h2>
+      <p>
+        Shubham Kumar Gaur is a Computer Science Engineering student with a strong interest in Full Stack
+        Development, Artificial Intelligence, Data Analytics, and solving real-world problems through technology.
+      </p>
+      <p>
+        He is passionate about building impactful digital solutions that combine innovation, social responsibility,
+        and user-friendly experiences. GreenGuard reflects his vision of using technology to empower citizens and
+        contribute to environmental protection.
+      </p>
+    </div>
+
+    <div class="content-block glass panel reveal">
+      <h2>🧠 Skills</h2>
+      <div class="skills-grid">
+        <div class="glass skill-chip">Full Stack Development</div>
+        <div class="glass skill-chip">Python &amp; Flask</div>
+        <div class="glass skill-chip">JavaScript</div>
+        <div class="glass skill-chip">Artificial Intelligence</div>
+        <div class="glass skill-chip">Data Analytics</div>
+        <div class="glass skill-chip">UI / UX Design</div>
+        <div class="glass skill-chip">Database Design</div>
+        <div class="glass skill-chip">Problem Solving</div>
+      </div>
+    </div>
+
+    <div class="content-block glass panel reveal">
+      <h2>⚙️ Technologies</h2>
+      <div class="tech-stack-grid">
+        <div class="glass tech-pill">Flask</div>
+        <div class="glass tech-pill">MongoDB</div>
+        <div class="glass tech-pill">Gemini AI</div>
+        <div class="glass tech-pill">JavaScript</div>
+        <div class="glass tech-pill">HTML / CSS</div>
+        <div class="glass tech-pill">Git &amp; GitHub</div>
+        <div class="glass tech-pill">Cloudinary</div>
+        <div class="glass tech-pill">Leaflet.js</div>
+      </div>
+    </div>
+
+    <div class="content-block glass panel reveal">
+      <h2>🏆 Achievements</h2>
+      <div class="achievement-list">
+        <div class="glass achievement-item">🎓 Computer Science Engineering Student</div>
+        <div class="glass achievement-item">🌱 Creator of GreenGuard — an AI-powered civic-tech platform</div>
+        <div class="glass achievement-item">💡 Passionate builder of socially-impactful software</div>
+      </div>
+    </div>
+
+    <div class="content-block glass panel reveal">
+      <h2>🚀 Future Goals</h2>
+      <p>
+        To continue building technology that bridges the gap between everyday citizens and the institutions
+        responsible for protecting our environment — and to grow GreenGuard from a project into a platform
+        used by real communities.
+      </p>
+    </div>
+
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends "admin/admin_base.html" %}
+{% set active_page = 'admin_dashboard' %}
+
+{% block title %}Admin Dashboard — GreenGuard{% endblock %}
+
+{% block content %}
+<div class="dash-topbar">
+  <div>
+    <h1 class="dash-page-title">Admin Overview</h1>
+    <p class="dash-page-subtitle">Platform-wide complaint and user statistics.</p>
+  </div>
+  <a href="{{ url_for('admin.complaints') }}" class="btn btn-primary">Manage Complaints</a>
+</div>
+
+<div class="stat-cards-grid">
+  <div class="glass stat-card tone-blue">
+    <div class="stat-icon">📋</div>
+    <div class="value">{{ counts.total }}</div>
+    <div class="label">Total Complaints</div>
+  </div>
+  <div class="glass stat-card tone-amber">
+    <div class="stat-icon">⏳</div>
+    <div class="value">{{ counts.pending }}</div>
+    <div class="label">Pending</div>
+  </div>
+  <div class="glass stat-card tone-green">
+    <div class="stat-icon">✅</div>
+    <div class="value">{{ counts.resolved }}</div>
+    <div class="label">Resolved</div>
+  </div>
+  <div class="glass stat-card tone-purple">
+    <div class="stat-icon">👥</div>
+    <div class="value">{{ total_users }}</div>
+    <div class="label">Registered Users</div>
+  </div>
+</div>
+
+<div class="glass panel">
+  <div class="panel-header">
+    <h3 class="panel-title">Resolution Rate</h3>
+  </div>
+  <div class="flex-center" style="flex-direction:column;">
+    <div class="counter-value">{{ resolution_rate }}%</div>
+    <p style="color:var(--text-secondary);font-size:0.88rem;">of all complaints have been resolved</p>
+  </div>
+</div>
+
+<div class="glass panel">
+  <div class="panel-header">
+    <h3 class="panel-title">Recent Complaints</h3>
+    <a href="{{ url_for('admin.complaints') }}" class="btn btn-secondary btn-sm">View All</a>
+  </div>
+
+  {% if recent_complaints %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr><th>Title</th><th>Category</th><th>Priority</th><th>Status</th><th>Reported</th></tr>
+      </thead>
+      <tbody>
+        {% for c in recent_complaints %}
+        <tr onclick="window.location='{{ url_for('admin.complaint_detail', complaint_id=c._id) }}'" style="cursor:pointer;">
+          <td>{{ c.title }}</td>
+          <td>{{ c.category }}</td>
+          <td><span class="badge badge-{{ c.priority|lower }}">{{ c.priority }}</span></td>
+          <td><span class="badge badge-{{ c.status|lower|replace(' ', '-') }}">{{ c.status }}</span></td>
+          <td>{{ c.created_at.strftime('%b %d, %Y') }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <div class="icon">📭</div>
+    <p>No complaints have been submitted yet.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

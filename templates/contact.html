@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Contact — GreenGuard{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/about.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <h1>Get in Touch</h1>
+    <p>Questions, feedback, or partnership ideas — we'd love to hear from you.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="contact-layout">
+
+      <div class="glass panel reveal">
+        <h3 class="panel-title mb-md">Contact Info</h3>
+        <div class="contact-info-item">
+          <span>📧</span>
+          <span>Reach the developer via LinkedIn or Instagram below.</span>
+        </div>
+        <div class="contact-info-item">
+          <span>💼</span>
+          <a href="https://www.linkedin.com/in/shubham-gaur-4081b432a?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener" class="auth-link">LinkedIn Profile</a>
+        </div>
+        <div class="contact-info-item">
+          <span>📷</span>
+          <a href="https://www.instagram.com/shubham_gaur__.__?igsh=b2pwYmdnaGk4c245" target="_blank" rel="noopener" class="auth-link">Instagram Profile</a>
+        </div>
+      </div>
+
+      <div class="glass panel reveal">
+        <h3 class="panel-title mb-md">Send a Message</h3>
+        <form method="POST" action="{{ url_for('main.contact') }}">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="name">Name</label>
+              <input type="text" id="name" name="name" class="form-control" placeholder="Your name" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="email">Email</label>
+              <input type="email" id="email" name="email" class="form-control" placeholder="you@example.com" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="message">Message</label>
+            <textarea id="message" name="message" class="form-control" placeholder="How can we help?" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endblock %}
